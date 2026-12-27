@@ -12,7 +12,7 @@ hugo server
 
 The default font is Paperozi (Paperlogy), loaded from the supplied jsDelivr URLs in `assets/css/custom.css`. Theme overrides live in `layouts/`; keep the submodule unmodified. `image` front matter works alongside Blowfish's `featureimage`, including page bundles, static images, and legacy shared uploads.
 
-The visual layout follows the Blowfish documentation site: `burufugu` colors, a floating header, cards, fading background hero images, and the example site's animated wave SVG in `assets/images/site-background.svg`.
+The site uses the `github` color scheme with the Blowfish documentation layout: a floating header, cards, fading background hero images, and the example site's animated wave SVG in `assets/images/site-background.svg`.
 
 Legacy `![center](image)` images remain centered at half width; `figure align="center"` and figure captions retain their centered layout. Restart an existing Hugo preview after adding theme assets if it still renders an earlier cached layout.
 
