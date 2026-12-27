@@ -18,6 +18,14 @@ Legacy `![center](image)` images remain centered at half width; `figure align="c
 
 Legacy `image_y: 20%` sets `object-position: center 20%` on thumbnails and article background images. Explicit Blowfish `imagePositionFeature` (thumbnail) or `imagePosition` (background) takes priority.
 
+The header uses the existing favicon artwork as its logo. Callouts use Blowfish's native Markdown admonitions; emoji names such as `{icon=":books:"}` work alongside the built-in SVG icon names:
+
+```md
+> [!TIP] 도서 정보
+> https://product.kyobobook.co.kr/detail/S000215710544
+{icon=":books:"}
+```
+
 Keep the existing `baseurl`, languages, permalinks, front matter URLs/aliases, and pagination size when updating the theme. To verify a migration, build the previous theme into a separate directory before changing it, then compare with a clean new build:
 
 ```sh

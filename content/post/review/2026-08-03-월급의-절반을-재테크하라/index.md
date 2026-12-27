@@ -9,9 +9,9 @@ tags: ['경제', '자기계발', '근검절약']
 categories: ['Review']
 ---
 
-{{< callout type="book" title="도서 정보">}}
-https://product.kyobobook.co.kr/detail/S000215710544
-{{< /callout >}}
+> [!TIP] 도서 정보
+> https://product.kyobobook.co.kr/detail/S000215710544
+{icon=":books:"}
 
 시트콤 뉴 논스톱을 만든 MBC PD 이셨던 김민식 작가님의 책 중 눈에 띄던 책. 이 분을 세바시 강연 유튜브 영상으로 처음 봤는데, 말씀을 너무 재미나게 하셔서 기억에 담아두고 있었는데 우연히 도서관에서 마주쳐서 냉큼 빌려왔다. 
 

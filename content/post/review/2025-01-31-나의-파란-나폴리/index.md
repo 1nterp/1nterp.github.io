@@ -14,9 +14,9 @@ tags:
 - 나폴리
 ---
 
-{{< callout type="book" title="도서 정보">}}
-https://product.kyobobook.co.kr/detail/S000213728797
-{{< /callout >}}
+> [!TIP] 도서 정보
+> https://product.kyobobook.co.kr/detail/S000213728797
+{icon=":books:"}
 {{< figure src="./book.png" width="50%">}}
 
 

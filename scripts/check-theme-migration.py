@@ -15,6 +15,9 @@ class Page(HTMLParser):
         self.canonical = None
         self.redirect = None
         self.giscus = {}
+        self.admonitions = []
+        self._container_depth = 0
+        self._open_admonitions = []
         self.images = []
         self.image_attrs = []
         self.featured = []
@@ -24,6 +27,12 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag in ("div", "details"):
+            self._container_depth += 1
+            if "admonition" in attrs.get("class", "").split():
+                block = {"depth": self._container_depth, "type": attrs.get("data-type"), "text": []}
+                self.admonitions.append(block)
+                self._open_admonitions.append(block)
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonical = attrs["href"]
         if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
@@ -41,6 +50,16 @@ class Page(HTMLParser):
             self.anchors.add(attrs["id"])
         if attrs.get("id", "").isdigit():
             self.anchors.add(attrs["id"])
+
+    def handle_endtag(self, tag):
+        if tag in ("div", "details"):
+            if self._open_admonitions and self._open_admonitions[-1]["depth"] == self._container_depth:
+                self._open_admonitions.pop()
+            self._container_depth -= 1
+
+    def handle_data(self, data):
+        for block in self._open_admonitions:
+            block["text"].append(data)
 
 
 old, new = map(Path, sys.argv[1:])
@@ -100,4 +119,8 @@ assert json.loads((new / "index.json").read_text()), "Empty Blowfish search inde
 assert json.loads((new / "search/index.json").read_text()), "Empty legacy search index"
 assert "background-canvas" in Page(new / "index.html").ids
 assert "<animate" in (new / "images/site-background.svg").read_text(), "Animated wave background missing"
+assert any("logo" in img.get("class", "").split() and img["src"] == "/android-chrome-192x192.png" for img in Page(new / "index.html").image_attrs)
+assert any(block["type"] == "tip" and "📚" in "".join(block["text"]) and "도서 정보" in "".join(block["text"]) for block in Page(new / "save-half-your-paycheck/index.html").admonitions)
+assert any(block["type"] == "note" and "❗" in "".join(block["text"]) and "스포일러" in "".join(block["text"]) for block in Page(new / "my-life-best-5-movies/index.html").admonitions)
+assert not any(re.search(r"\{\{[<%]\s*/?callout\b", p.read_text()) for p in (Path(__file__).resolve().parents[1] / "content").rglob("*.md"))
 print(f"Verified {len(endpoints)} existing endpoints, canonicals, redirects, anchors, sitemap/feed URLs, images, font, and search.")

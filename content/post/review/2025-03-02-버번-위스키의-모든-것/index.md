@@ -16,9 +16,9 @@ tags:
     - 켄터키
 ---
 
-{{< callout type="book" title="도서 정보">}}
-https://product.kyobobook.co.kr/detail/S000001938250
-{{< /callout >}}
+> [!TIP] 도서 정보
+> https://product.kyobobook.co.kr/detail/S000001938250
+{icon=":books:"}
 {{< figure src="./book.png" width="50%">}}
 
 MBC 조승원 기자가 쓴 버번 위스키 책. 도입부를 읽어보니, 위스키 관련된 책을 이미 두 권이나 앞서 펴냈다고 한다. 

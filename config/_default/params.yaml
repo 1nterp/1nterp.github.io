@@ -1,5 +1,6 @@
 mainSections: [post]
 colorScheme: github
+# logo: android-chrome-192x192.png
 defaultAppearance: dark
 autoSwitchAppearance: true
 enableSearch: true
