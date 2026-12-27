@@ -1,5 +1,6 @@
 {
     "[markdown]": {
     },
-    "frontMatter.framework.startCommand": "hugo server --disableFastRender"
+    "frontMatter.framework.startCommand": "hugo server --disableFastRender",
+    "frontMatter.preview.host": "http://localhost:13131"
 }

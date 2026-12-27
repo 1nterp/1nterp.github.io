@@ -59,7 +59,7 @@
     }
   },
   "frontMatter.content.fmHighlight": true,
-  "frontMatter.framework.startCommand": "hugo server -D",
+  "frontMatter.framework.startCommand": "hugo server -D --navigateToChanged --disableFastRender",
   "frontMatter.taxonomy.contentTypes": [
     {
       "name": "default",

@@ -1,8 +1,10 @@
 ko:
     label: 한국어
+    locale: ko-KR
     title: InterP Blog
     weight: 1
 en:
     label: English
+    locale: en-US
     title: InterP Blog
     weight: 2
