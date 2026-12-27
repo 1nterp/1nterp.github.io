@@ -1,0 +1,3 @@
+{{ $position := "" }}
+{{ with .Params.image_y }}{{ $position = printf "center %v" . }}{{ end }}
+{{ return $position }}

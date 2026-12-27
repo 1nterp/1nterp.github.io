@@ -1,0 +1,7 @@
+mounts:
+    - source: assets
+      target: assets
+    - source: static
+      target: assets
+    - source: content/post/uploads
+      target: assets/uploads

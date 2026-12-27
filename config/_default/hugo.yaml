@@ -1,7 +1,9 @@
 baseurl: https://interp.blog/
 locale: ko-kr
-theme: stack
-paginate: 6
+theme: blowfish
+pagination:
+    pagerSize: 10
+    path: page
 title: InterP Blog
 
 enableRobotsTXT: true
@@ -9,7 +11,16 @@ enableEmoji: true
 hasCJKLanguage: true
 DefaultContentLanguage: ko
 
-googleAnalyticsID: "G-KMRJ33V06X"
+services:
+    googleAnalytics:
+        ID: G-KMRJ33V06X
+
+outputs:
+    home: [HTML, RSS, JSON]
+
+taxonomies:
+    tag: tags
+    category: categories
 
 permalinks:
     post: /:slug/

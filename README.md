@@ -3,4 +3,30 @@ VS Code with following plugins
 * Hugofy
 * Hugo Snippet
 
-It uses SCSS, so you must install and use `hugo-extended` version. (Search `extended` in [Hugo-Release](https://github.com/gohugoio/hugo/releases) page)
+The site uses [Blowfish](https://blowfish.page/docs/installation/) v3.14.0 as a Git submodule. Use Hugo 0.173.0 (Extended on Linux), matching the GitHub Pages workflow. No Node dependencies are required.
+
+```sh
+git submodule update --init --recursive
+hugo server
+```
+
+The default font is Paperozi (Paperlogy), loaded from the supplied jsDelivr URLs in `assets/css/custom.css`. Theme overrides live in `layouts/`; keep the submodule unmodified. `image` front matter works alongside Blowfish's `featureimage`, including page bundles, static images, and legacy shared uploads.
+
+The visual layout follows the Blowfish documentation site: `burufugu` colors, a floating header, cards, fading background hero images, and the example site's animated wave SVG in `assets/images/site-background.svg`.
+
+Legacy `![center](image)` images remain centered at half width; `figure align="center"` and figure captions retain their centered layout. Restart an existing Hugo preview after adding theme assets if it still renders an earlier cached layout.
+
+Legacy `image_y: 20%` sets `object-position: center 20%` on thumbnails and article background images. Explicit Blowfish `imagePositionFeature` (thumbnail) or `imagePosition` (background) takes priority.
+
+Keep the existing `baseurl`, languages, permalinks, front matter URLs/aliases, and pagination size when updating the theme. To verify a migration, build the previous theme into a separate directory before changing it, then compare with a clean new build:
+
+```sh
+# Before changing the theme:
+hugo --destination /tmp/interp-stack-baseline
+
+# After changing the theme:
+hugo --minify --destination /tmp/interp-blowfish-build
+python3 scripts/check-theme-migration.py /tmp/interp-stack-baseline /tmp/interp-blowfish-build
+```
+
+The check covers existing HTML/XML/JSON endpoints, canonical URLs, redirects, heading/archive anchors, sitemap and RSS URLs, image front matter, fonts, comments, and search indexes. Use empty destination directories to avoid masking missing files with old output.

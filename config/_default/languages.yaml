@@ -3,8 +3,14 @@ ko:
     locale: ko-KR
     title: InterP Blog
     weight: 1
+    params:
+        isoCode: ko-KR
+        dateFormat: 2006-01-02
 en:
     label: English
     locale: en-US
     title: InterP Blog
     weight: 2
+    params:
+        isoCode: en-US
+        dateFormat: 2006-01-02

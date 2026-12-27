@@ -1,0 +1,6 @@
+{{ define "main" }}
+  <h1 class="mt-5 text-4xl font-extrabold">{{ .Title }}</h1>
+  <button type="button" class="mt-8 rounded border px-4 py-2" onclick="document.getElementById('search-button').click()">
+    {{ i18n "search.open_button_title" }}
+  </button>
+{{ end }}

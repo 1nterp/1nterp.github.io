@@ -1,0 +1,16 @@
+{{ if eq .Type "post" }}
+  {{ with .Site.Params.comments.giscus }}
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ .repo }}"
+      data-repo-id="{{ .repoID }}"
+      data-category="{{ .category }}"
+      data-category-id="{{ .categoryID }}"
+      data-mapping="{{ .mapping }}"
+      data-reactions-enabled="{{ .reactionsEnabled }}"
+      data-emit-metadata="{{ .emitMetadata }}"
+      data-theme="preferred_color_scheme"
+      data-lang="{{ .lang }}"
+      crossorigin="anonymous"
+      async></script>
+  {{ end }}
+{{ end }}

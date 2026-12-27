@@ -1,0 +1,8 @@
+{{/* Keep Stack's image front matter compatible with all Blowfish image layouts. */}}
+{{ $featureImage := .Params.featureimage | default .Params.image }}
+{{ if not $featureImage }}
+  {{ range .Translations }}
+    {{ with .Params.featureimage | default .Params.image }}{{ $featureImage = . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $featureImage }}

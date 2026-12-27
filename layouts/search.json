@@ -1,0 +1,12 @@
+{{ $result := slice }}
+{{ range where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
+  {{ $data := dict "title" .Title "date" .Date "permalink" .RelPermalink "content" .Plain }}
+  {{ $page := . }}
+  {{ with partial "functions/feature-image.html" . }}
+    {{ $image := . }}
+    {{ with $page.Resources.Get $image }}{{ $image = .RelPermalink }}{{ end }}
+    {{ $data = merge $data (dict "image" $image) }}
+  {{ end }}
+  {{ $result = $result | append $data }}
+{{ end }}
+{{ $result | jsonify }}

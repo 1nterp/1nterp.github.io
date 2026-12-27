@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <h1 class="mt-5 text-4xl font-extrabold">{{ .Title }}</h1>
+  {{ range (where .Site.RegularPages "Type" "in" .Site.Params.mainSections).GroupByDate "2006" }}
+    <section id="{{ .Key }}" class="mt-10 space-y-10">
+      <h2 class="text-2xl font-bold"><a href="{{ $.RelPermalink }}#{{ .Key }}">{{ .Key }}</a></h2>
+      <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {{ range .Pages }}
+          {{ partial "article-link/card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

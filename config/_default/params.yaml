@@ -1,31 +1,64 @@
-mainSections:
-  - post
-featuredImageField: image
+mainSections: [post]
+colorScheme: burufugu
+defaultAppearance: dark
+autoSwitchAppearance: true
+enableSearch: true
+enableCodeCopy: true
+enableStructuredBreadcrumbs: true
+smartTOC: true
+defaultBackgroundImage: images/site-background.svg
+backgroundCanvas: true
 rssFullContent: true
-favicon:
 
-sidebar:
-    emoji: "🖋️"
-    subtitle:  "Works, books, and thoughts"
+header:
+    layout: floating
+    mobileMenuStyle: dropdown
 
-footer:
-    since: 2019
-    customText: 
+author:
+    name: InterP
+    headline: Works, books, and thoughts
 
-dateFormat:
-    published: 2006-01-02
-    lastUpdated: 2006-01-02 15:04 UTC
+homepage:
+    layout: page
 
 article:
-    math: false
-    toc: true
-    readingTime: true
-    license:
-        enabled:
+    showHero: true
+    heroStyle: background
+    layoutBackgroundBlur: true
+    layoutBackgroundHeaderSpace: true
+    showBreadcrumbs: true
+    showAuthor: false
+    showDate: true
+    showReadingTime: true
+    showReadingProgress: true
+    showWordCount: false
+    showTableOfContents: true
+    showTaxonomies: true
+    showComments: true
+    showPagination: true
+    showRelatedContent: true
+    relatedContentLimit: 9
+
+list:
+    showHero: true
+    heroStyle: background
+    layoutBackgroundBlur: true
+    layoutBackgroundHeaderSpace: false
+    showSummary: false
+    showCards: true
+    cardView: true
+    groupByYear: false
+
+term:
+    showHero: true
+    heroStyle: background
+    cardView: true
+    groupByYear: false
+
+advertisement:
+    adsense: ca-pub-0712823212859607
 
 comments:
-    enabled: true
-    provider: giscus
     giscus:
         repo: 1nterp/1nterp.github.io
         repoID: MDEwOlJlcG9zaXRvcnkyMzY5NzQ5Mzc=
@@ -35,40 +68,3 @@ comments:
         reactionsEnabled: 1
         emitMetadata: 1
         lang: en
-
-widgets:
-    homepage:
-        - type: search
-        - type: archives
-          params:
-              limit: 5
-        - type: categories
-          params:
-              limit: 10
-        - type: tag-cloud
-          params:
-              limit: 10
-    page:
-        - type: search
-        - type: toc
-
-opengraph:
-    twitter:
-        site: interp_
-        card: summary_large_image
-
-defaultImage:
-    opengraph:
-        enabled: false
-        local: false
-        src:
-
-colorScheme:
-    toggle: true
-    default: auto
-
-imageProcessing:
-    cover:
-        enabled: true
-    content:
-        enabled: true
