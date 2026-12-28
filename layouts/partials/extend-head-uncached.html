@@ -1,0 +1,14 @@
+{{/* Widen the article body, pagination and comments by the TOC column (18rem max-w-2xs + 2rem ps-8)
+     when no TOC is rendered (same condition as the theme's single.html). */}}
+{{ if and .IsPage (eq .Type "post") }}
+  {{ $enableToc := site.Params.article.showTableOfContents | default false }}
+  {{ $enableToc = .Params.showTableOfContents | default $enableToc }}
+  {{ $showToc := and $enableToc (in .TableOfContents "<ul") }}
+  {{ if not $showToc }}
+    <style>
+      @media (min-width: 1024px) {
+        .article-content, article > footer { max-width: calc(65ch + 20rem); }
+      }
+    </style>
+  {{ end }}
+{{ end }}
