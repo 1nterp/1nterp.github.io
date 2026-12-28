@@ -81,7 +81,7 @@
 
 {{- with $featuredURL -}}
   {{ if $isFit }}
-    {{ $.Store.Set "suppressBackgroundCanvas" true }}
+    {{ $.Store.Set "suppressBackgroundCanvas" false }}
   {{ end }}
   {{ if $shouldAddHeaderSpace | default true }}
     <div id="hero" class="h-[150px] md:h-[200px]"></div>
@@ -89,7 +89,7 @@
   <div
     id="hero-background"
     data-image-mode="{{ $imageMode }}"
-    class="{{ if $isFit }}bg-neutral dark:bg-neutral-800 {{ end }}{{ if not $isClassic }}hero-canvas-fade {{ end }}fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    class="{{ if not $isClassic }}hero-canvas-fade {{ end }}fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
     {{ $style := "" }}
     {{ if $isFit }}{{ $style = "object-position: center top;" }}{{ end }}
     {{ $defaultPosition := cond $useDefault site.Params.imagePosition false }}
@@ -99,7 +99,7 @@
     {{ if $isFit }}
       {{/* Match the site's content container, including its responsive gutters. */}}
       <div class="mx-auto h-full max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32">
-        <div class="relative h-full">
+        <div class="relative h-full overflow-hidden">
     {{ end }}
     <img
       id="background-image"
@@ -144,6 +144,7 @@
         src="{{ $heroFade.RelPermalink }}"
         integrity="{{ $heroFade.Data.Integrity }}"
         data-hero-id="hero-background"
+        {{ if $isFit }}data-blur-image-id="background-image"{{ end }}
         data-fade-distance="500"></script>
     {{ end }}
   {{ end }}
