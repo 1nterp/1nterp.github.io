@@ -69,7 +69,8 @@ Footer, Sitemap, Firebase, 분석 서비스, 후원, 사이트 인증, RSSNext, 
 
 - 기존 `image`는 Blowfish의 `featureimage`와 함께 지원한다. 페이지 번들, 정적 이미지, 기존 공용 업로드 경로를 처리한다.
 - `image_y`는 기존 이미지의 세로 위치를 지정한다. 명시적인 `imagePositionFeature`는 썸네일에서, `imagePosition`은 배경에서 우선한다.
-- 글의 배경 이미지에서 `image_mode: wide`가 기본이다. `image_mode: fit`은 본문과 목차를 포함한 전체 콘텐츠 영역의 가로 폭을 이미지로 채우며, 이미지 주변과 뒤에는 테마의 물결 애니메이션 배경이 유지된다. 이미지는 비율을 유지한 채 배경 영역에 맞게 잘리며, `image_y` 또는 `imagePosition`으로 잘리는 위치를 조정한다. `layoutBackgroundBlur`가 켜져 있고 기본 `fade` 스타일을 쓰면 `assets/js/hero-scroll-fade.js`가 스크롤에 따라 이미지를 블러 처리하면서 물결 배경으로 사라지게 한다. 테마의 접근성 설정에서 블러를 비활성화한 경우에는 블러를 적용하지 않는다.
+- 글의 배경 이미지에서 `image_mode: wide`가 기본이다. `image_mode: fit`의 기준은 본문과 목차를 포함한 전체 콘텐츠 영역이다. 가로·정사각형 이미지는 이 영역을 채우도록 잘리며 `image_y` 또는 `imagePosition`으로 잘리는 위치를 조정한다. 세로 이미지는 전체가 보이도록 비율을 유지해 축소하고 콘텐츠 영역의 오른쪽에 배치한다. 세로 이미지에는 잘리는 부분이 없어 위치 설정으로 이동하지 않는다. `assets/js/hero-image-fit.js`는 이미지 로드 후에도 방향을 확인하므로 원격 이미지와 SVG에도 적용된다.
+- `fit` 이미지의 왼쪽·오른쪽·하단에는 흐린 이미지 레이어와 투명도 그라데이션을 겹쳐 테마의 물결 애니메이션 배경으로 자연스럽게 이어지게 한다. `layoutBackgroundBlur`가 켜져 있고 기본 `fade` 스타일을 쓰면 `assets/js/hero-scroll-fade.js`가 스크롤에 따라 이미지를 블러 처리하면서 물결 배경으로 사라지게 한다. 접근성 설정에서 블러를 비활성화한 경우 흐린 레이어와 스크롤 블러를 생략하며 투명도 효과는 유지한다. 배경 이미지를 숨기면 흐린 레이어도 함께 숨긴다. 목록의 썸네일에는 이 배경 배치를 적용하지 않는다.
 - 기존 가운데 정렬 이미지, figure 캡션, emoji admonition, Paperozi 폰트의 동작은 README에 기록되어 있다.
 
 ## 변경 후 확인

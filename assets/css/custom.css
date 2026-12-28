@@ -109,3 +109,48 @@
     font-size: 0.875rem;
     font-weight: 600;
 }
+
+/* Blend fitted heroes into the wave canvas on both sides and below. */
+.hero-fit-frame {
+    opacity: 0.6;
+}
+
+.dark .hero-fit-frame {
+    opacity: 0.5;
+}
+
+.hero-fit-image {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 86%, transparent),
+        linear-gradient(to bottom, black 25%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent, black 18%, black 86%, transparent),
+        linear-gradient(to bottom, black 25%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.hero-fit-edge-blur {
+    filter: blur(20px);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 92%, transparent),
+        linear-gradient(to bottom, black 45%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 92%, transparent),
+        linear-gradient(to bottom, black 45%, transparent 100%);
+}
+
+/* Auto dimensions and both limits preserve the complete portrait on mobile too. */
+.hero-fit-portrait .hero-fit-image {
+    left: auto;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.hero-fit-disable-blur .hero-fit-edge-blur {
+    display: none;
+}
+
+.hero-fit-disable-images {
+    visibility: hidden;
+}
