@@ -1,0 +1,9 @@
+{{- /* Site override of Blowfish's icon.html: also accepts emoji names such as ":books:". */ -}}
+{{- $icon := resources.Get (print "icons/" . ".svg") -}}
+{{- if $icon -}}
+  <span class="relative block icon">
+    {{- $icon.Content | safeHTML -}}
+  </span>
+{{- else if hasPrefix . ":" -}}
+  <span class="relative block icon not-prose">{{ . | emojify }}</span>
+{{- end -}}

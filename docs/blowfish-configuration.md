@@ -73,6 +73,7 @@ Footer, Sitemap, Firebase, 분석 서비스, 후원, 사이트 인증, RSSNext, 
 - `fit` 이미지의 왼쪽·오른쪽·하단에는 흐린 이미지 레이어와 투명도 그라데이션을 겹쳐 테마의 물결 애니메이션 배경으로 자연스럽게 이어지게 한다. `layoutBackgroundBlur`가 켜져 있고 기본 `fade` 스타일을 쓰면 `assets/js/hero-scroll-fade.js`가 스크롤에 따라 이미지를 블러 처리하면서 물결 배경으로 사라지게 한다. 접근성 설정에서 블러를 비활성화한 경우 흐린 레이어와 스크롤 블러를 생략하며 투명도 효과는 유지한다. 배경 이미지를 숨기면 흐린 레이어도 함께 숨긴다. 목록의 썸네일에는 이 배경 배치를 적용하지 않는다.
 - 기존 가운데 정렬 이미지, figure 캡션, emoji admonition, Paperozi 폰트의 동작은 README에 기록되어 있다.
 
+- `layouts/partials/icon.html`은 테마의 icon partial을 덮어써 `{icon=":books:"}` 같은 이모지 이름도 `emojify`로 렌더링한다. SVG 아이콘 이름이 우선한다.
 ## 변경 후 확인
 
 문서 변경은 상대 링크와 `git diff --check`로 검증한다. 설정과 화면 변경은 CI 기준인 Hugo `0.173.0` Extended로 새 임시 디렉터리에 빌드하고, 변경한 페이지와 기능을 확인한다.
