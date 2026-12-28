@@ -17,10 +17,18 @@ header:
 
 author:
     name: InterP
+    # image: avatar_202612.png
     headline: Works, books, and thoughts
+    links:
+        - threads: https://www.threads.com/@interp
+        - linkedin: https://www.linkedin.com/in/interp/
+        - github: https://github.com/1nterp
+        - rss: /index.xml
 
 homepage:
-    layout: page
+    layout: profile
+    showRecent: true
+    showRecentItems: 10
 
 article:
     showHero: true
