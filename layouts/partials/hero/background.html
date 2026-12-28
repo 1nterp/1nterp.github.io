@@ -76,18 +76,30 @@
 {{ end }}
 {{ $blurStyle := $.Params.layoutBackgroundBlurStyle | default $siteBlurStyle }}
 {{ $isClassic := eq $blurStyle "classic" }}
+{{ $imageMode := cond (eq ($.Params.image_mode | default "wide") "fit") "fit" "wide" }}
+{{ $isFit := eq $imageMode "fit" }}
 
 {{- with $featuredURL -}}
+  {{ if $isFit }}
+    {{ $.Store.Set "suppressBackgroundCanvas" true }}
+  {{ end }}
   {{ if $shouldAddHeaderSpace | default true }}
     <div id="hero" class="h-[150px] md:h-[200px]"></div>
   {{ end }}
   <div
     id="hero-background"
-    class="{{ if not $isClassic }}hero-canvas-fade {{ end }}fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    data-image-mode="{{ $imageMode }}"
+    class="{{ if $isFit }}bg-neutral dark:bg-neutral-800 {{ end }}{{ if not $isClassic }}hero-canvas-fade {{ end }}fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
     {{ $style := "" }}
+    {{ if $isFit }}{{ $style = "object-position: center top;" }}{{ end }}
     {{ $defaultPosition := cond $useDefault site.Params.imagePosition false }}
     {{ with $.Params.imagePosition | default (partial "functions/image-position.html" $) | default $defaultPosition }}
       {{ $style = printf "object-position: %s;" . }}
+    {{ end }}
+    {{ if $isFit }}
+      {{/* Match the site's content container, including its responsive gutters. */}}
+      <div class="mx-auto h-full max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32">
+        <div class="relative h-full">
     {{ end }}
     <img
       id="background-image"
@@ -98,6 +110,10 @@
       fetchpriority="high"
       class="absolute inset-0 w-full h-full object-cover"
       {{ if $style }}style="{{ $style | safeCSS }}"{{ end }} />
+    {{ if $isFit }}
+        </div>
+      </div>
+    {{ end }}
     {{ if $isClassic }}
       <div
         class="absolute inset-0 bg-gradient-to-t from-neutral to-transparent mix-blend-normal dark:from-neutral-800"></div>

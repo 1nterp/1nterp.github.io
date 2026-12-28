@@ -102,6 +102,13 @@
           "type": "number"
         },
         {
+          "title": "image_mode",
+          "name": "image_mode",
+          "type": "choice",
+          "choices": ["wide", "fit"],
+          "default": "wide"
+        },
+        {
           "title": "categories",
           "name": "categories",
           "type": "categories"

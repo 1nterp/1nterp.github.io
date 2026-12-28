@@ -5,6 +5,7 @@ description: 아끼고, 벌고, 모으고, 불리고, 쓰는 재미를 느끼기
 url: /save-half-your-paycheck
 image: feature.jpg
 image_y: 30%
+image_mode: fit
 tags: ['경제', '자기계발', '근검절약']
 categories: ['Review']
 ---

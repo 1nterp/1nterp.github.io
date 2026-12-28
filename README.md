@@ -18,6 +18,13 @@ Legacy `![center](image)` images remain centered at half width; `figure align="c
 
 Legacy `image_y: 20%` sets `object-position: center 20%` on thumbnails and article background images. Explicit Blowfish `imagePositionFeature` (thumbnail) or `imagePosition` (background) takes priority.
 
+Article background images support `image_mode: wide` (the default) and `image_mode: fit`. `wide` fills the browser as before. `fit` fills the background hero within the site's content container, including the table of contents and responsive gutters, while the area outside the container uses the theme's light or dark background color. Images keep their aspect ratio and are cropped to fill this area; `image_y` and `imagePosition` control the crop position. The animated wave canvas is hidden on these pages. Thumbnails keep their existing layout.
+
+```yaml
+image: feature.jpg
+image_mode: fit
+```
+
 The header uses the existing favicon artwork as its logo. Callouts use Blowfish's native Markdown admonitions; emoji names such as `{icon=":books:"}` work alongside the built-in SVG icon names:
 
 ```md
