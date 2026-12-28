@@ -1,16 +1,32 @@
 {{ if eq .Type "post" }}
   {{ with .Site.Params.comments.giscus }}
-    <script src="https://giscus.app/client.js"
-      data-repo="{{ .repo }}"
-      data-repo-id="{{ .repoID }}"
-      data-category="{{ .category }}"
-      data-category-id="{{ .categoryID }}"
-      data-mapping="{{ .mapping }}"
-      data-reactions-enabled="{{ .reactionsEnabled }}"
-      data-emit-metadata="{{ .emitMetadata }}"
-      data-theme="preferred_color_scheme"
-      data-lang="{{ .lang }}"
-      crossorigin="anonymous"
-      async></script>
+    <script>
+      // Keep giscus in sync with Blowfish's `html.dark` class (toggle button, OS change, stored preference).
+      (function () {
+        var root = document.documentElement;
+        var theme = function () { return root.classList.contains("dark") ? "dark" : "light"; };
+        var s = document.createElement("script");
+        s.src = "https://giscus.app/client.js";
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        var attrs = {
+          "data-repo": {{ .repo }},
+          "data-repo-id": {{ .repoID }},
+          "data-category": {{ .category }},
+          "data-category-id": {{ .categoryID }},
+          "data-mapping": {{ .mapping }},
+          "data-reactions-enabled": {{ .reactionsEnabled }},
+          "data-emit-metadata": {{ .emitMetadata }},
+          "data-lang": {{ .lang }},
+          "data-theme": theme()
+        };
+        for (var k in attrs) s.setAttribute(k, attrs[k]);
+        document.currentScript.parentNode.appendChild(s);
+        new MutationObserver(function () {
+          var frame = document.querySelector("iframe.giscus-frame");
+          if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, "https://giscus.app");
+        }).observe(root, { attributes: true, attributeFilter: ["class"] });
+      })();
+    </script>
   {{ end }}
 {{ end }}

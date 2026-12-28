@@ -112,24 +112,25 @@
 
 /* Blend fitted heroes into the wave canvas on both sides and below. */
 .hero-fit-frame {
-    opacity: 0.6;
+    opacity: 0.8;
 }
 
 .dark .hero-fit-frame {
-    opacity: 0.5;
+    opacity: 0.75;
 }
 
 .hero-fit-image {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 86%, transparent),
-        linear-gradient(to bottom, black 25%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent, black 18%, black 86%, transparent),
-        linear-gradient(to bottom, black 25%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 92%, transparent),
+        linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 92%, transparent),
+        linear-gradient(to bottom, black 60%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
 }
 
 .hero-fit-edge-blur {
-    filter: blur(20px);
+    filter: blur(10px);
+    opacity: 0.3;
     -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 92%, transparent),
         linear-gradient(to bottom, black 45%, transparent 100%);
     mask-image: linear-gradient(to right, transparent, black 10%, black 92%, transparent),

@@ -14,7 +14,11 @@
     var opacity = 1 - progress;
     target.style.opacity = opacity;
     target.style.visibility = opacity === 0 ? "hidden" : "visible";
-    if (blurImage) blurImage.style.filter = "blur(" + progress * 24 + "px)";
+    if (blurImage) {
+      var blurStart = Math.min(150, distance / 2);
+      var blurProgress = Math.min(1, Math.max(0, (window.scrollY - blurStart) / (distance - blurStart)));
+      blurImage.style.filter = "blur(" + blurProgress * 8 + "px)";
+    }
   }
   window.addEventListener(
     "scroll",
