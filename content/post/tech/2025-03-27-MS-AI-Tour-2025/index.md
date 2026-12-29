@@ -1,7 +1,7 @@
 ---
 date: 2025-03-27 18:09:46 +0900
-title: Microsoft AI Tour Seoul 2025 후기
-description: M365 CoPilot, Github CoPilot, Agent, 그리고 AX
+title: MS AI Tour 2025 후기
+description: M365/Github CoPilot, Agent/AX
 image: feature.jpeg
 # image_y: "20%"
 url: /microsoft-ai-tour-seoul-2025-review
@@ -25,10 +25,10 @@ AI Tour 2년 연속 개근이다! [지난 해 후기](/microsoft-ai-tour-review)
 - 생성형 AI 는 학생들에게는 보조교사의 역할을, 교사와 교직원에겐 보조적인 동료/비서로서의 역할을 하기 때문에 교육 현장에서 매우 중요한 부분을 차지할 수 있다.
 - 기본적으로 AI 는 성인을 기준해서 제공되고 있다. *미성년자들에겐 생성형 AI 의 답이 올바른지, 혹은 윤리적인지 판단할 수 있다고 단언하기 어렵기 때문이다.* - 많은 생각을 하게 만드는 문장이다. AI 가 보조교사로 쓰이려면 매우 조심스러운 접근이 필요하다는 것이다.
 - '*도입이 끝이 아니다, 구성원들의 AI 사용 수준을 끌어올려야 한다*' 였다. 
-	- 대담에 참석하신 성균관대 교수님도, LG CNS 부스에서 AX 관련 대화를 나눴을 때도 강조된 부분이다.
-	- 구성원 간에 활발한 프롬프트/에이전트 공유 문화가 필요하다.
+    - 대담에 참석하신 성균관대 교수님도, LG CNS 부스에서 AX 관련 대화를 나눴을 때도 강조된 부분이다.
+    - 구성원 간에 활발한 프롬프트/에이전트 공유 문화가 필요하다.
 - 정부에서는 교육기관/공공기관에서 국내 Cloud Provider 를 쓰라고 압박하는데, 데이터 주권 문제, 보안 문제 때문이라고 본다. 하지만 더 많은 기회를 잡으려면 글로벌 Cloud Provider 를 쓸 수 있도록 장려해 줄 필요도 있다고 본다.
-	- MS Azure 가 [CSAP 를 통과했다](https://www.msn.com/ko-kr/news/other/ms-csap-%EC%9D%B8%EC%A6%9D-%ED%9A%8D%EB%93%9D-%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%A7%84%EC%B6%9C-%EB%B9%97%EC%9E%A5-%EC%97%B4%EC%97%88%EB%8B%A4/ar-AA1v5mgE?ocid=BingNewsSerp)는 언급을 여기서 같이 하더라.
+    - MS Azure 가 [CSAP 를 통과했다](https://www.msn.com/ko-kr/news/other/ms-csap-%EC%9D%B8%EC%A6%9D-%ED%9A%8D%EB%93%9D-%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%A7%84%EC%B6%9C-%EB%B9%97%EC%9E%A5-%EC%97%B4%EC%97%88%EB%8B%A4/ar-AA1v5mgE?ocid=BingNewsSerp)는 언급을 여기서 같이 하더라.
 - **생성형 AI 는 만능이 아니다. 대체제가 아니라, 도구일 뿐이다.** 그래서 *CoPilot* 이라는 네이밍이 굉장히 좋다고 생각한다.
 
 # 워크샵 세션
@@ -36,7 +36,7 @@ AI Tour 2년 연속 개근이다! [지난 해 후기](/microsoft-ai-tour-review)
 다음으로 워크샵 세션을 가서 VSCode 에서의 Github CoPilot 을 들으러 갔다. 
 
 - Use Instruction Files 를 사용해 (시스템 프롬프트를 주는 것 처럼) CoPilot Chat 에 적용할 수 있었다. 이런 기능을 여태 왜 안 썼지? 데모에서는 '조직의 Coding Convention 을 설명하는 마크다운' 따위를 집어넣으면 **거기에 맞춰 짜주거나, 기존 코드를 리펙터링 할 수 있다**고 한다!
-	- Commit Message 에 대한 안내도 할 수 있다. 파일로 줘도 되고, 직접 적어도 된다.
+    - Commit Message 에 대한 안내도 할 수 있다. 파일로 줘도 되고, 직접 적어도 된다.
 - Agent Mode (insider 에서만 사용 가능) 에서는 reasoning 하는 방식으로 단계별 수행이 가능하다. 단계마다 사용자의 확인을 받는 부분이 인상적이었다.
 
 이걸 보면서, Instruction Files 를 여러개 줘서 Configuration Data 를 쉽게 작성할 수 있게 하면 너무 좋겠단 생각을 했다.

@@ -10,11 +10,16 @@ categories: ['Review']
 ---
 
 > [!TIP] 도서 정보
+>
 > https://product.kyobobook.co.kr/detail/S000001888678
-{icon=":books:"}
-{{< figure src="./feature.jpg" width="50%">}}
+> {icon=":books:"}
+>
 
 아무튼, 달리기는 ‘테니스’와 ‘술’에 이어 달리기를 다룬 에세이다. 초보 러너인 나조차도 읽는 내내 가슴이 몽글몽글해졌다. 이미 아침 러닝을 마친 날이었는데도, 책장을 덮고 나니 또 한 번 뛰고 싶다는 마음이 들었다.
+
+![center](./feature.jpg)
+
+
 
 # 아이템보다 몸, 몸보다 마음
 
