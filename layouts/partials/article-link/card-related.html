@@ -103,6 +103,9 @@
         </h2>
       </a>
     </header>
+    {{ with .Description }}
+      <p class="mt-1 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-300">{{ . | emojify }}</p>
+    {{ end }}
     <div class="text-sm text-neutral-500 dark:text-neutral-400">
       {{ partial "article-meta/basic.html" . }}
     </div>

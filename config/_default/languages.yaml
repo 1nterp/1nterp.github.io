@@ -5,7 +5,7 @@ ko:
     weight: 1
     params:
         isoCode: ko-KR
-        dateFormat: 2006-01-02
+        dateFormat: 2006년 1월 2일
 en:
     label: English
     locale: en-US

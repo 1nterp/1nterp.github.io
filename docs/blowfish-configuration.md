@@ -74,6 +74,7 @@ Footer, Sitemap, Firebase, 분석 서비스, 후원, 사이트 인증, RSSNext, 
 - `post` 글은 목차가 렌더링되지 않으면(`showTableOfContents: false`이거나 제목이 없는 글) 본문·이전/다음 글·댓글 영역이 목차 칸(20rem)만큼 넓어진다. `layouts/partials/extend-head-uncached.html`이 `lg` 이상에서 `.article-content`와 `article > footer`의 `max-width`를 `calc(65ch + 20rem)`으로 덮어쓴다. 목차 표시 조건은 테마 `single.html`과 동일하게 계산한다.
 - 기존 가운데 정렬 이미지, figure 캡션, emoji admonition, Paperozi 폰트의 동작은 README에 기록되어 있다.
 - `layouts/partials/icon.html`은 테마의 icon partial을 덮어써 `{icon=":books:"}` 같은 이모지 이름도 `emojify`로 렌더링한다. SVG 아이콘 이름이 우선한다.
+- `layouts/partials/article-link/card.html`·`card-related.html`(홈·목록·관련 글 카드)은 제목 아래에 front matter `description`을 최대 2줄로 표시한다. 한국어 날짜 형식은 `languages.yaml`의 `ko.params.dateFormat: 2006년 1월 2일`이며 영어는 `2006-01-02`를 유지한다.
 
 ## 변경 후 확인
 
