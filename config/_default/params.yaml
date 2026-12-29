@@ -46,7 +46,7 @@ article:
     showComments: true
     showPagination: true
     showRelatedContent: true
-    relatedContentLimit: 9
+    relatedContentLimit: 6
 
 list:
     showHero: true

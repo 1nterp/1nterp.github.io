@@ -42,7 +42,7 @@ article:
 | --- | --- |
 | 사이트 | `baseurl: https://interp.blog/`, `theme: blowfish` |
 | 언어 | `DefaultContentLanguage: ko`, `hasCJKLanguage: true`, 한국어·영어 설정 |
-| 페이지와 URL | `pagination.pagerSize: 10`, `pagination.path: page`, `post`·`page` permalink는 `/:slug/` |
+| 페이지와 URL | `pagination.pagerSize: 9`, `pagination.path: page`, `post`·`page` permalink는 `/:slug/` |
 | 출력과 분류 | `outputs.home: [HTML, RSS, JSON]`, 태그·카테고리 taxonomy |
 | 색상 | `colorScheme: github`, `defaultAppearance: dark`, `autoSwitchAppearance: true` |
 | 헤더와 홈 | `header.layout: floating`, `header.mobileMenuStyle: dropdown`, `homepage.layout: page`, `mainSections: [post]` |
@@ -55,7 +55,7 @@ article:
 - Hero는 해당 범위의 `showHero: true`와 `heroStyle`을 함께 설정한다. 지원 스타일은 `basic`, `big`, `background`, `thumbAndBackground`다.
 - `layoutBackgroundBlur`는 `background`·`thumbAndBackground`에 적용되며, `layoutBackgroundHeaderSpace`는 `background`에 적용된다.
 - `article`, `list`, `taxonomy`, `term`은 각각 글, 섹션 목록, 분류 목록, 개별 분류 항목의 설정이다. 화면을 바꿀 때 해당 범위를 수정한다.
-- 관련 글은 `article.showRelatedContent`, `article.relatedContentLimit`와 `related.yaml`을 함께 확인한다. 현재 표시 한도는 9개다.
+- 관련 글은 `article.showRelatedContent`, `article.relatedContentLimit`와 `related.yaml`을 함께 확인한다. 현재 표시 한도는 6개다.
 - `article.showComments`는 댓글 partial의 표시 여부를 제어한다. 실제 댓글 연동은 기존 `comments.giscus` 설정과 `layouts/`의 구현을 함께 확인한다. `layouts/partials/comments.html`은 giscus 테마를 `html.dark` 클래스에 맞추고, 클래스가 바뀔 때(토글·OS 설정 변경) `MutationObserver`로 giscus iframe에 `setConfig` 메시지를 보내 실시간으로 동기화한다.
 - `enableStructuredBreadcrumbs`는 콘텐츠 경로와 URL 구조가 일치하는지 확인하고 사용한다. 이 사이트는 `/:slug/` permalink를 쓰므로 URL 관련 변경 시 주의한다.
 
@@ -74,6 +74,7 @@ Footer, Sitemap, Firebase, 분석 서비스, 후원, 사이트 인증, RSSNext, 
 - `post` 글은 목차가 렌더링되지 않으면(`showTableOfContents: false`이거나 제목이 없는 글) 본문·이전/다음 글·댓글 영역이 목차 칸(20rem)만큼 넓어진다. `layouts/partials/extend-head-uncached.html`이 `lg` 이상에서 `.article-content`와 `article > footer`의 `max-width`를 `calc(65ch + 20rem)`으로 덮어쓴다. 목차 표시 조건은 테마 `single.html`과 동일하게 계산한다.
 - 기존 가운데 정렬 이미지, figure 캡션, emoji admonition, Paperozi 폰트의 동작은 README에 기록되어 있다.
 - `layouts/partials/icon.html`은 테마의 icon partial을 덮어써 `{icon=":books:"}` 같은 이모지 이름도 `emojify`로 렌더링한다. SVG 아이콘 이름이 우선한다.
+- `layouts/_default/single.html`은 테마 `single.html`을 복사해 글 헤더의 제목(`h1`) 바로 아래에 front matter `description`을 `<p>`로 표시하도록 한 줄 추가한 파일이다. 테마를 업데이트할 때 테마의 `single.html`과 다시 비교한다.
 - `layouts/partials/article-link/card.html`·`card-related.html`(홈·목록·관련 글 카드)은 제목 아래에 front matter `description`을 최대 2줄로 표시한다. 한국어 날짜 형식은 `languages.yaml`의 `ko.params.dateFormat: 2006년 1월 2일`이며 영어는 `2006-01-02`를 유지한다.
 
 ## 변경 후 확인

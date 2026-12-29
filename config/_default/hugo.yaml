@@ -2,7 +2,7 @@ baseurl: https://interp.blog/
 locale: ko-kr
 theme: blowfish
 pagination:
-    pagerSize: 10
+    pagerSize: 9
     path: page
 title: InterP Blog
 
