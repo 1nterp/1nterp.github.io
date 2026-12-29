@@ -1,3 +1,9 @@
 {{ $position := "" }}
-{{ with .Params.image_y }}{{ $position = printf "center %v" . }}{{ end }}
+{{/* isset, not with: numeric 0 is falsy in Go templates and would be skipped. */}}
+{{ if isset .Params "image_y" }}
+  {{ $y := printf "%v" .Params.image_y }}
+  {{/* Bare numbers (2, 0) are not valid CSS lengths; treat them as percentages. */}}
+  {{ if findRE `^[0-9.]+$` $y }}{{ $y = printf "%s%%" $y }}{{ end }}
+  {{ $position = printf "center %s" $y }}
+{{ end }}
 {{ return $position }}
